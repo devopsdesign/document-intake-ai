@@ -1,0 +1,76 @@
+name: Checks
+
+# Never deploys and never touches AWS.
+#   tests  - lint, unit tests and Terraform validation, on every pull request
+#   evals  - scores the real model: questions, clean documents, difficult photos
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+      - name: Lint and unit tests
+        run: |
+          pip install -q -r requirements-dev.txt
+          ruff check lambda tests app evals
+          pytest -q
+      - name: Terraform fmt / validate
+        working-directory: terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false
+          terraform validate
+
+  evals:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # One at a time: the free tier's limits are shared by the whole project.
+    concurrency: document-intake-evals
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Decide whether to run
+        id: gate
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::Accuracy NOT measured: add the GEMINI_API_KEY secret"
+            echo "## Accuracy not measured: no GEMINI_API_KEY secret" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -n "$BASE" ] && git diff --quiet "$BASE...HEAD" -- lambda/document_ai.py lambda/ask.py evals; then
+            echo "## Accuracy not measured: document reading and questions did not change" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Shortest first: a broken request shows up before the long sets use the quota.
+      - name: Score the answers to questions
+        if: ${{ steps.gate.outputs.run == 'true' }}
+        run: python evals/run_ask.py
+      - name: Score the model on clean documents
+        if: ${{ success() && steps.gate.outputs.run == 'true' }}
+        run: python evals/run.py
+      - name: Score the model on difficult photos
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: python evals/run.py --set hard
+      - name: Report
+        if: ${{ always() && steps.gate.outputs.run == 'true' }}
+        run: cat evals/report-*.md >> "$GITHUB_STEP_SUMMARY" || true

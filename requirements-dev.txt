@@ -1,0 +1,5 @@
+pytest>=8
+moto[s3,dynamodb,ssm]>=5
+boto3>=1.34
+pillow>=10
+ruff>=0.6

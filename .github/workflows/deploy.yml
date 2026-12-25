@@ -1,0 +1,147 @@
+name: Deploy
+
+# Manual only. Tests -> Terraform apply -> one sample receipt through the live
+# pipeline and one test question. See README "Deploy" for the one-time setup.
+on:
+  workflow_dispatch:
+    inputs:
+      run_test:
+        description: Send a sample receipt through the live pipeline afterwards
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write # sign in to AWS with a role, no stored access key
+
+concurrency: document-intake-lifecycle
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Preflight - required settings
+        env:
+          AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          TF_STATE_BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+          SNS_EMAIL: ${{ secrets.SNS_EMAIL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          miss=0
+          for v in AWS_DEPLOY_ROLE_ARN TF_STATE_BUCKET SNS_EMAIL GEMINI_API_KEY; do
+            if [ -z "${!v}" ]; then echo "::error::Missing repository setting $v"; miss=1; fi
+          done
+          if [ "$miss" = 1 ]; then echo "::error::See Deploy in the README"; exit 1; fi
+
+      - name: Lint and unit tests
+        run: |
+          pip install -q -r requirements-dev.txt
+          ruff check lambda tests app evals
+          pytest -q
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Ensure Terraform state bucket
+        env:
+          BUCKET: ${{ secrets.TF_STATE_BUCKET }}
+        run: |
+          set -euo pipefail
+          if aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
+            echo "State bucket exists"
+          else
+            if [ "$AWS_REGION" = "us-east-1" ]; then
+              aws s3api create-bucket --bucket "$BUCKET"
+            else
+              aws s3api create-bucket --bucket "$BUCKET" \
+                --create-bucket-configuration LocationConstraint="$AWS_REGION"
+            fi
+            aws s3api put-bucket-versioning --bucket "$BUCKET" --versioning-configuration Status=Enabled
+            aws s3api put-public-access-block --bucket "$BUCKET" --public-access-block-configuration \
+              BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+          fi
+
+      - name: Terraform init
+        working-directory: terraform
+        run: |
+          terraform init -input=false -reconfigure \
+            -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}" \
+            -backend-config="region=${AWS_REGION}"
+
+      # Straight to SSM (free SecureString), so the key never enters Terraform state.
+      - name: Store the Gemini key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          aws ssm put-parameter --name /document-intake/gemini-api-key \
+            --type SecureString --overwrite --value "$GEMINI_API_KEY" >/dev/null
+
+      - name: Terraform apply
+        working-directory: terraform
+        env:
+          TF_VAR_sns_email: ${{ secrets.SNS_EMAIL }}
+          TF_VAR_aws_region: ${{ env.AWS_REGION }}
+        run: terraform apply -auto-approve -input=false
+
+      - name: Settings for the web app
+        working-directory: terraform
+        run: |
+          {
+            echo "## Document Intake deployed"
+            echo ""
+            echo "Streamlit Secrets (add AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY from terraform output):"
+            echo '```toml'
+            echo "AWS_REGION           = \"$AWS_REGION\""
+            echo "INPUT_BUCKET         = \"$(terraform output -raw input_bucket)\""
+            echo "DYNAMODB_TABLE       = \"$(terraform output -raw dynamodb_table)\""
+            echo "COGNITO_USER_POOL_ID = \"$(terraform output -raw cognito_user_pool_id)\""
+            echo "COGNITO_CLIENT_ID    = \"$(terraform output -raw cognito_app_client_id)\""
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # A made-up receipt from evals/, changed by one pixel so it is never a
+      # duplicate. The script removes it afterwards.
+      - name: Send a sample receipt through the pipeline
+        if: ${{ inputs.run_test }}
+        env:
+          EXPECT: document_ok
+        run: |
+          pip install -q pillow
+          python - <<'PY'
+          import random
+          from PIL import Image
+          im = Image.open("evals/documents/receipt-01.png").convert("RGB")
+          im.putpixel((random.randrange(8), random.randrange(8)), tuple(random.randrange(256) for _ in range(3)))
+          im.save("/tmp/sample-receipt.png")
+          PY
+          ./scripts/smoke-test.sh /tmp/sample-receipt.png | tee /tmp/smoke.log
+          { echo '```'; cat /tmp/smoke.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      # Prints no answer and no rows: this log is public and the table may hold real documents.
+      - name: Ask a test question
+        if: ${{ inputs.run_test }}
+        run: |
+          aws lambda invoke --function-name document-intake-ask --cli-binary-format raw-in-base64-out \
+            --payload '{"question": "How many receipts do we have?"}' /tmp/ask.json >/dev/null
+          python3 - <<'PY'
+          import json, sys
+          result = json.load(open("/tmp/ask.json"))
+          if "steps" not in result:
+              sys.exit("Ask failed: " + str(result.get("error") or result.get("errorType") or "no result"))
+          print(f"Ask works: {len(result['steps'])} searches, answer {'given' if result['answer'] else 'missing'}")
+          PY

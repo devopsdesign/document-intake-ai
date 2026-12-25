@@ -1,0 +1,22 @@
+[
+  {"question": "¿Cuánto gastamos en total este año?",
+   "filters": {"doc_type": "receipt", "date_from": "2026-01-01", "date_to": "2026-12-31"}},
+  {"question": "How much did we spend in February?",
+   "filters": {"doc_type": "receipt", "date_from": "2026-02-01", "date_to": "2026-02-28"}},
+  {"question": "¿Cuánto gastamos en comida?",
+   "filters": {"doc_type": "receipt", "category": "food"}},
+  {"question": "How many quotes do we have?",
+   "filters": {"doc_type": "quote"}},
+  {"question": "¿De cuánto son las cotizaciones de Climas Brisa Norte?",
+   "filters": {"doc_type": "quote", "business": "climas"}},
+  {"question": "How much did we pay for balatas?",
+   "filters": {"doc_type": "receipt", "item": "balata"}},
+  {"question": "What did we spend at the Vivero between July and November?",
+   "filters": {"doc_type": "receipt", "business": "vivero", "date_from": "2026-07-01", "date_to": "2026-11-30"}},
+  {"question": "¿Cuántas órdenes de trabajo hay del taller mecánico?",
+   "filters": {"doc_type": "work_order", "business": "taller"}},
+  {"question": "How much did we spend on vehicles in November?",
+   "filters": {"doc_type": "receipt", "category": "vehicle", "date_from": "2026-11-01", "date_to": "2026-11-30"}},
+  {"question": "¿Cuánto gastamos en servicios en mayo?",
+   "filters": {"doc_type": "receipt", "category": "services", "date_from": "2026-05-01", "date_to": "2026-05-31"}}
+]

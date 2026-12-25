@@ -1,0 +1,4 @@
+# For local runs only:  terraform init -backend-config=backend.hcl
+# CI passes bucket + region as -backend-config flags instead (see deploy.yml).
+bucket = "your-terraform-state-bucket"
+region = "us-east-1"

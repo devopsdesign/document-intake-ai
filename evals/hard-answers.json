@@ -1,0 +1,626 @@
+{
+  "handwritten-1.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Ferretería Los Tres Clavos",
+      "date": "2026-09-16",
+      "total": "4037.46"
+    },
+    "extra": {
+      "category": "supplies",
+      "items": [
+        {
+          "description": "Taladro 1/2",
+          "amount": "1626.72"
+        },
+        {
+          "description": "Caja de pijas",
+          "amount": "1062.54"
+        },
+        {
+          "description": "Cinta métrica",
+          "amount": "791.31"
+        }
+      ]
+    }
+  },
+  "handwritten-2.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "quote",
+      "business_name": "Climas Brisa Norte",
+      "date": "2026-09-23",
+      "total": "2562.75"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Mantenimiento minisplit",
+          "amount": "1232.78"
+        },
+        {
+          "description": "Carga de gas",
+          "amount": "426.86"
+        },
+        {
+          "description": "Visita técnica",
+          "amount": "549.63"
+        }
+      ]
+    }
+  },
+  "handwritten-3.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "work_order",
+      "business_name": "Herrería Forja Clara",
+      "date": "2026-01-01",
+      "total": "10949.68"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Portón 3 x 2 m",
+          "amount": "3052.4"
+        },
+        {
+          "description": "Pintura",
+          "amount": "4322.0"
+        },
+        {
+          "description": "Instalación",
+          "amount": "2064.98"
+        }
+      ]
+    }
+  },
+  "handwritten-4.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Lavandería Burbuja Azul",
+      "date": "2026-02-08",
+      "total": "1870.03"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Lavado por kilo",
+          "amount": "188.04"
+        },
+        {
+          "description": "Edredón",
+          "amount": "1635.48"
+        },
+        {
+          "description": "Planchado",
+          "amount": "46.51"
+        }
+      ]
+    }
+  },
+  "crumpled-1.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Vivero Hoja Contenta",
+      "date": "2026-02-27",
+      "total": "18743.89"
+    },
+    "extra": {
+      "category": "supplies",
+      "items": [
+        {
+          "description": "Maceta de barro",
+          "amount": "6145.64"
+        },
+        {
+          "description": "Suculenta",
+          "amount": "5232.96"
+        },
+        {
+          "description": "Tierra 10 kg",
+          "amount": "4779.93"
+        }
+      ]
+    }
+  },
+  "crumpled-2.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "quote",
+      "business_name": "Climas Brisa Norte",
+      "date": "2026-10-01",
+      "total": "10149.12"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Mantenimiento minisplit",
+          "amount": "4329.21"
+        },
+        {
+          "description": "Carga de gas",
+          "amount": "2337.03"
+        },
+        {
+          "description": "Visita técnica",
+          "amount": "2083.00"
+        }
+      ]
+    }
+  },
+  "crumpled-3.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "work_order",
+      "business_name": "Taller Mecánico Don Engrane",
+      "date": "2026-11-07",
+      "total": "2342.27"
+    },
+    "extra": {
+      "category": "vehicle",
+      "items": [
+        {
+          "description": "Afinación mayor",
+          "amount": "395.47"
+        },
+        {
+          "description": "Cambio de aceite",
+          "amount": "260.77"
+        },
+        {
+          "description": "Mano de obra",
+          "amount": "1362.96"
+        }
+      ]
+    }
+  },
+  "crumpled-4.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Taquería La Salsa Brava",
+      "date": "2026-07-18",
+      "total": "8915.02"
+    },
+    "extra": {
+      "category": "food",
+      "items": [
+        {
+          "description": "Orden de pastor",
+          "amount": "618.78"
+        },
+        {
+          "description": "Agua de jamaica",
+          "amount": "3075.84"
+        },
+        {
+          "description": "Quesadilla",
+          "amount": "5220.4"
+        }
+      ]
+    }
+  },
+  "dark-1.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Vivero Hoja Contenta",
+      "date": "2026-05-07",
+      "total": "7002.98"
+    },
+    "extra": {
+      "category": "supplies",
+      "items": [
+        {
+          "description": "Maceta de barro",
+          "amount": "2732.28"
+        },
+        {
+          "description": "Suculenta",
+          "amount": "752.43"
+        },
+        {
+          "description": "Tierra 10 kg",
+          "amount": "2552.34"
+        }
+      ]
+    }
+  },
+  "dark-2.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "quote",
+      "business_name": "Climas Brisa Norte",
+      "date": "2026-11-27",
+      "total": "16416.97"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Mantenimiento minisplit",
+          "amount": "5388.20"
+        },
+        {
+          "description": "Carga de gas",
+          "amount": "2772.88"
+        },
+        {
+          "description": "Visita técnica",
+          "amount": "5991.48"
+        }
+      ]
+    }
+  },
+  "dark-3.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "work_order",
+      "business_name": "Taller Mecánico Don Engrane",
+      "date": "2026-01-26",
+      "total": "8960.78"
+    },
+    "extra": {
+      "category": "vehicle",
+      "items": [
+        {
+          "description": "Afinación mayor",
+          "amount": "5384.49"
+        },
+        {
+          "description": "Cambio de aceite",
+          "amount": "405.2"
+        },
+        {
+          "description": "Mano de obra",
+          "amount": "1935.12"
+        }
+      ]
+    }
+  },
+  "dark-4.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Lavandería Burbuja Azul",
+      "date": "2026-03-23",
+      "total": "4672.17"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Lavado por kilo",
+          "amount": "1408.35"
+        },
+        {
+          "description": "Edredón",
+          "amount": "1562.52"
+        },
+        {
+          "description": "Planchado",
+          "amount": "1701.3"
+        }
+      ]
+    }
+  },
+  "angled-1.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Papelería Luna de Papel",
+      "date": "2026-08-12",
+      "total": "2614.58"
+    },
+    "extra": {
+      "category": "supplies",
+      "items": [
+        {
+          "description": "Cuaderno profesional",
+          "amount": "550.62"
+        },
+        {
+          "description": "Caja de plumas",
+          "amount": "1008.56"
+        },
+        {
+          "description": "Cartulina",
+          "amount": "694.77"
+        }
+      ]
+    }
+  },
+  "angled-2.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "quote",
+      "business_name": "Taller Mecánico Don Engrane",
+      "date": "2026-02-28",
+      "total": "11069.06"
+    },
+    "extra": {
+      "category": "vehicle",
+      "items": [
+        {
+          "description": "Afinación mayor",
+          "amount": "1204.25"
+        },
+        {
+          "description": "Cambio de aceite",
+          "amount": "2647.96"
+        },
+        {
+          "description": "Mano de obra",
+          "amount": "5690.08"
+        }
+      ]
+    }
+  },
+  "angled-3.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "work_order",
+      "business_name": "Taller Mecánico Don Engrane",
+      "date": "2026-11-09",
+      "total": "7015.48"
+    },
+    "extra": {
+      "category": "vehicle",
+      "items": [
+        {
+          "description": "Afinación mayor",
+          "amount": "1010.33"
+        },
+        {
+          "description": "Cambio de aceite",
+          "amount": "251.06"
+        },
+        {
+          "description": "Mano de obra",
+          "amount": "4786.44"
+        }
+      ]
+    }
+  },
+  "angled-4.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Papelería Luna de Papel",
+      "date": "2026-02-23",
+      "total": "7140.90"
+    },
+    "extra": {
+      "category": "supplies",
+      "items": [
+        {
+          "description": "Cuaderno profesional",
+          "amount": "207.74"
+        },
+        {
+          "description": "Caja de plumas",
+          "amount": "1468.48"
+        },
+        {
+          "description": "Cartulina",
+          "amount": "5464.68"
+        }
+      ]
+    }
+  },
+  "faded-1.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Taquería La Salsa Brava",
+      "date": "2026-08-07",
+      "total": "9309.21"
+    },
+    "extra": {
+      "category": "food",
+      "items": [
+        {
+          "description": "Orden de pastor",
+          "amount": "2889.0"
+        },
+        {
+          "description": "Agua de jamaica",
+          "amount": "2628.18"
+        },
+        {
+          "description": "Quesadilla",
+          "amount": "2508"
+        }
+      ]
+    }
+  },
+  "faded-2.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "quote",
+      "business_name": "Climas Brisa Norte",
+      "date": "2026-06-22",
+      "total": "9131.94"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Mantenimiento minisplit",
+          "amount": "2157.16"
+        },
+        {
+          "description": "Carga de gas",
+          "amount": "579.95"
+        },
+        {
+          "description": "Visita técnica",
+          "amount": "5135.25"
+        }
+      ]
+    }
+  },
+  "faded-3.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "work_order",
+      "business_name": "Climas Brisa Norte",
+      "date": "2026-04-12",
+      "total": "10671.49"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Mantenimiento minisplit",
+          "amount": "2687.76"
+        },
+        {
+          "description": "Carga de gas",
+          "amount": "5128.98"
+        },
+        {
+          "description": "Visita técnica",
+          "amount": "1382.82"
+        }
+      ]
+    }
+  },
+  "faded-4.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Ferretería Los Tres Clavos",
+      "date": "2026-02-08",
+      "total": "8554.25"
+    },
+    "extra": {
+      "category": "supplies",
+      "items": [
+        {
+          "description": "Taladro 1/2",
+          "amount": "1438.84"
+        },
+        {
+          "description": "Caja de pijas",
+          "amount": "3166.36"
+        },
+        {
+          "description": "Cinta métrica",
+          "amount": "3949.05"
+        }
+      ]
+    }
+  },
+  "combined-1.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Vivero Hoja Contenta",
+      "date": "2026-07-19",
+      "total": "3472.02"
+    },
+    "extra": {
+      "category": "supplies",
+      "items": [
+        {
+          "description": "Maceta de barro",
+          "amount": "756.54"
+        },
+        {
+          "description": "Suculenta",
+          "amount": "1435.98"
+        },
+        {
+          "description": "Tierra 10 kg",
+          "amount": "800.6"
+        }
+      ]
+    }
+  },
+  "combined-2.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "quote",
+      "business_name": "Eventos Carpa Alegre",
+      "date": "2026-07-03",
+      "total": "15133.16"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Renta de sillas",
+          "amount": "5460.32"
+        },
+        {
+          "description": "Mantelería",
+          "amount": "6049.56"
+        },
+        {
+          "description": "Flete",
+          "amount": "1535.95"
+        }
+      ]
+    }
+  },
+  "combined-3.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "work_order",
+      "business_name": "Eventos Carpa Alegre",
+      "date": "2026-07-21",
+      "total": "9265.50"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Renta de sillas",
+          "amount": "355.92"
+        },
+        {
+          "description": "Mantelería",
+          "amount": "6270.32"
+        },
+        {
+          "description": "Flete",
+          "amount": "1361.26"
+        }
+      ]
+    }
+  },
+  "combined-4.jpg": {
+    "expect": "accept",
+    "fields": {
+      "doc_type": "receipt",
+      "business_name": "Lavandería Burbuja Azul",
+      "date": "2026-09-27",
+      "total": "5864.24"
+    },
+    "extra": {
+      "category": "services",
+      "items": [
+        {
+          "description": "Lavado por kilo",
+          "amount": "3113.2"
+        },
+        {
+          "description": "Edredón",
+          "amount": "1762.56"
+        },
+        {
+          "description": "Planchado",
+          "amount": "988.48"
+        }
+      ]
+    }
+  }
+}
