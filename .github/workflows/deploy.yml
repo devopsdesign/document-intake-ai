@@ -45,6 +45,20 @@ jobs:
           done
           if [ "$miss" = 1 ]; then echo "::error::See Deploy in the README"; exit 1; fi
 
+      # Before anything is created: a wrong key would only show up later as a
+      # document stuck in retries.
+      - name: Check the Gemini key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          code=$(curl -s -o /tmp/gemini.json -w '%{http_code}' -H "x-goog-api-key: $GEMINI_API_KEY" \
+            "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1")
+          if [ "$code" != "200" ]; then
+            echo "::error::Google rejected GEMINI_API_KEY (HTTP $code). Set the secret again with a key from aistudio.google.com/api-keys"
+            exit 1
+          fi
+          echo "Gemini key accepted"
+
       - name: Lint and unit tests
         run: |
           pip install -q -r requirements-dev.txt
@@ -121,6 +135,7 @@ jobs:
         env:
           EXPECT: document_ok
         run: |
+          set -o pipefail
           pip install -q pillow
           python - <<'PY'
           import random
@@ -130,7 +145,6 @@ jobs:
           im.save("/tmp/sample-receipt.png")
           PY
           ./scripts/smoke-test.sh /tmp/sample-receipt.png | tee /tmp/smoke.log
-          { echo '```'; cat /tmp/smoke.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       # Prints no answer and no rows: this log is public and the table may hold real documents.
       - name: Ask a test question

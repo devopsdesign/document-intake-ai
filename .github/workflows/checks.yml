@@ -63,13 +63,14 @@ jobs:
           fi
       # Shortest first: a broken request shows up before the long sets use the quota.
       - name: Score the answers to questions
+        id: ask
         if: ${{ steps.gate.outputs.run == 'true' }}
         run: python evals/run_ask.py
       - name: Score the model on clean documents
-        if: ${{ success() && steps.gate.outputs.run == 'true' }}
+        if: ${{ steps.ask.outcome == 'success' }}
         run: python evals/run.py
       - name: Score the model on difficult photos
-        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        if: ${{ !cancelled() && steps.ask.outcome == 'success' }}
         run: python evals/run.py --set hard
       - name: Report
         if: ${{ always() && steps.gate.outputs.run == 'true' }}
