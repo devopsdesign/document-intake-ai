@@ -96,6 +96,17 @@ with `"duplicate": true`, so the sender still gets an answer.
 The web app in [`app/`](app/) is one channel (`uploads/app/...`). It also holds
 the review queue, the questions and user management.
 
+**WhatsApp** is the second channel, and it is live. A WhatsApp Cloud API bot
+(a separate, private codebase that already serves a small business) follows the
+same two steps: on the keyword `demo recibo` it downloads the photo from Meta,
+puts it under `uploads/whatsapp/<random ref>/`, and keeps ref → chat in its own
+table for a day. An EventBridge rule on `Document processed` wakes the bot, which
+answers the chat in Spanish with the fields and whether the document passed the
+checks. The bot has write-only access to that one prefix; the pipeline never
+sees a phone number. It was added without changing a line of this repository.
+For now it only answers phone numbers on an approved list, and it tells people
+that an AI reads the photo before they send one.
+
 ## Guardrails, in one place
 
 | Risk | What stops it |
